@@ -46,7 +46,7 @@
 <td valign="middle">感谢 <a href="https://aihubmix.com/?aff=sinZ">AIHubMix</a> 赞助本项目！AIHubMix 是稳定、高并发的 AI 大模型 API 聚合平台，一个 API Key 即可接入 Claude、GPT、Gemini、DeepSeek 等主流模型，兼容多种协议，并提供<b>免费模型选择</b>。国内用户请通过<a href="https://inferera.com/?aff=sinZ">国内入口</a>使用，海外用户请通过<a href="https://aihubmix.com/?aff=sinZ">海外入口</a>使用。</td>
 </tr>
 <tr>
-<td width="30%" align="center" valign="middle"><a href="https://aihubmix.com/cloud?aff=17EC&amp;utm_source=chatgpt.com"><img src="assets/aihubmix-cloud-icon.png" alt="" width="48" height="48"><br><strong>AIHubMix Cloud</strong></a></td>
+<td width="30%" align="center" valign="middle" nowrap><a href="https://aihubmix.com/cloud?aff=17EC&amp;utm_source=chatgpt.com"><img src="assets/aihubmix-cloud-icon.png" alt="" width="28" height="28" align="absmiddle">&nbsp;<strong>AIHubMix&nbsp;Cloud</strong></a></td>
 <td valign="middle">
 <p>首月仅 <strong>$19.9</strong>，内置约 <strong>$190 等值 Claude、OpenAI 使用额度</strong>。客户端支持<strong>无缝在本地运行</strong>，同时独享 <strong>24 小时在线的海外云主机 + 静态公网 IP</strong>，无需额外订阅即可使用 Claude Code、Codex。</p>
 <p>额度用完可随时购买加油包，<strong>Claude、Codex 均低至官方 API 价格的 1 折</strong>。支持多 Harness 上下文接力、自带订阅及云端远程操控本地电脑，电脑合盖，手机接管。</p>
