@@ -67,6 +67,22 @@ def test_truncated_json_does_not_return_partial_matches():
         raise AssertionError("truncated bounding-box JSON must fail closed")
 
 
+def test_non_finite_box_values_are_dropped():
+    # json.loads accepts NaN and Infinity, and a huge literal parses to inf.
+    # round() raises on those, which used to end the whole run with a
+    # traceback instead of skipping the unusable box.
+    text = (
+        '[{"box_2d": [NaN, 0, 100, 100], "label": "nan"},'
+        ' {"box_2d": [0, 0, Infinity, 100], "label": "inf"},'
+        ' {"box_2d": [0, 0, 100, -Infinity], "label": "negative"},'
+        ' {"box_2d": [0, 0, 1e400, 100], "label": "huge"},'
+        ' {"box_2d": [100, 200, 500, 800], "label": "button"}]'
+    )
+    assert ground.parse_matches(text, 200, 100, "target") == [
+        ground.Match("button", (40, 10, 160, 50))
+    ]
+
+
 def test_shared_vision_request():
     original = ground.describe_image
     seen = {}
@@ -110,6 +126,7 @@ def main():
     test_qwen_xyxy_box_parsing_on_non_square_image()
     test_coordinate_order_uses_model_family_and_override()
     test_truncated_json_does_not_return_partial_matches()
+    test_non_finite_box_values_are_dropped()
     test_shared_vision_request()
     test_output_format()
     subprocess.run([sys.executable, "bin/ground", "--help"], check=True, stdout=subprocess.DEVNULL)
