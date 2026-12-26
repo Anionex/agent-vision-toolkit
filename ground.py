@@ -4,6 +4,7 @@ import argparse
 import base64
 import io
 import json
+import math
 import os
 import re
 import sys
@@ -139,6 +140,11 @@ def _normalize_box(
     try:
         values = tuple(float(value) for value in raw)
     except (TypeError, ValueError):
+        return None
+    # A reply can carry NaN or Infinity (json.loads accepts both literals, and
+    # 1e400 parses to inf). round() raises on them, which used to end the run
+    # with a traceback, so such a box is dropped like any other unusable one.
+    if not all(math.isfinite(value) for value in values):
         return None
     if box_order == "xyxy":
         x0, y0, x1, y1 = values
